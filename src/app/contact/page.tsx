@@ -1,0 +1,67 @@
+import { ArrowDownRight, Braces } from "lucide-react";
+import { PageIntro } from "@/components/layout/page-intro";
+import { Container } from "@/components/ui/container";
+import { ContactForm } from "@/components/contact/contact-form";
+import { Reveal } from "@/components/animation/reveal";
+import { pageMetadata } from "@/lib/metadata";
+
+export const metadata = pageMetadata(
+  "Start a Project",
+  "Tell CITRUS about your web development, custom software, AI agent or business automation project.",
+  "/contact",
+);
+
+export default function ContactPage() {
+  return (
+    <>
+      <PageIntro
+        eyebrow="CONTACT / START A PROJECT"
+        title="Tell us what"
+        accent="you are building."
+        description="A brief outline is enough to start. Describe the problem, the people it affects, and where you want the system to go."
+        aside="GOOD WORK BEGINS WITH A CONVERSATION"
+      />
+      <section className="section contact-section">
+        <Container className="contact-grid">
+          <Reveal>
+            <div className="contact-aside">
+              <span className="mono">PROJECT INQUIRY / 001</span>
+              <h2>
+                Let&apos;s make it
+                <br />
+                <em>work better.</em>
+              </h2>
+              <p>
+                Share your idea, your current workflow, or a system that needs
+                rethinking. We&apos;ll have the context to start a useful
+                conversation.
+              </p>
+              <div className="contact-process">
+                <div>
+                  <span>01</span> Tell us what is happening{" "}
+                  <ArrowDownRight size={17} />
+                </div>
+                <div>
+                  <span>02</span> Describe what needs to change{" "}
+                  <ArrowDownRight size={17} />
+                </div>
+                <div>
+                  <span>03</span> Choose a suitable next step{" "}
+                  <Braces size={17} />
+                </div>
+              </div>
+              <p className="contact-honesty">
+                This project template sends inquiries only after a delivery
+                webhook has been configured. Until then, it helps you prepare
+                and copy your brief.
+              </p>
+            </div>
+          </Reveal>
+          <Reveal delay={0.12}>
+            <ContactForm />
+          </Reveal>
+        </Container>
+      </section>
+    </>
+  );
+}

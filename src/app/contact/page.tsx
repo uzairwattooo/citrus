@@ -51,9 +51,9 @@ export default function ContactPage() {
                 </div>
               </div>
               <p className="contact-honesty">
-                This project template sends inquiries only after a delivery
-                webhook has been configured. Until then, it helps you prepare
-                and copy your brief.
+                A connected order database records inquiries and adds an
+                anonymous pending entry to the Orders page. Until it is
+                connected, you can prepare and copy your brief.
               </p>
             </div>
           </Reveal>

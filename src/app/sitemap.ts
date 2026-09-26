@@ -9,6 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/services/ai-automation",
     "/services/ui-ux",
     "/work",
+    "/orders",
     "/about",
     "/contact",
   ];

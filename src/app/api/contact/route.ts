@@ -1,4 +1,6 @@
 import { NextResponse } from "next/server";
+import { randomUUID } from "node:crypto";
+import { getOrdersDb } from "@/lib/orders/db";
 
 const allowedTypes = new Set([
   "",
@@ -52,37 +54,89 @@ export async function POST(request: Request) {
   ) {
     return NextResponse.json({ code: "invalid_fields" }, { status: 400 });
   }
-  const endpoint = process.env.CONTACT_WEBHOOK_URL;
-  if (!endpoint)
-    return NextResponse.json({ code: "not_configured" }, { status: 503 });
-  let url: URL;
+  let sql;
   try {
-    url = new URL(endpoint);
-    if (url.protocol !== "https:") throw new Error("HTTPS required");
-  } catch {
-    return NextResponse.json({ code: "not_configured" }, { status: 503 });
+    sql = getOrdersDb();
+  } catch (error) {
+    console.error("Order database configuration is invalid", error);
+    return NextResponse.json({ code: "storage_unavailable" }, { status: 503 });
   }
+  if (!sql)
+    return NextResponse.json({ code: "not_configured" }, { status: 503 });
+
+  const publicCode = `CX-${randomUUID().replaceAll("-", "").slice(0, 12).toUpperCase()}`;
+  const orderId = randomUUID();
+  const publicTitle =
+    projectType && projectType !== "Other"
+      ? `${projectType} inquiry`
+      : "New project inquiry";
 
   try {
-    const response = await fetch(url, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        name,
-        email,
-        company,
-        projectType,
-        budget,
-        description,
-        source: "citrus-portfolio",
-      }),
-      cache: "no-store",
-      signal: AbortSignal.timeout(10000),
-    });
-    if (!response.ok)
-      return NextResponse.json({ code: "delivery_failed" }, { status: 502 });
-    return NextResponse.json({ delivered: true });
-  } catch {
-    return NextResponse.json({ code: "delivery_failed" }, { status: 502 });
+    const recent = await sql`
+      SELECT count(*)::int AS count
+      FROM citrus_order_inquiries
+      WHERE lower(email) = lower(${email})
+        AND created_at > now() - interval '24 hours'
+    `;
+    if (Number(recent[0]?.count ?? 0) >= 3) {
+      return NextResponse.json({ code: "rate_limited" }, { status: 429 });
+    }
+
+    // A single PostgreSQL statement writes the public anonymous order and
+    // the private inquiry together. No contact information reaches /orders.
+    await sql`
+      WITH new_order AS (
+        INSERT INTO citrus_orders (
+          id, public_code, public_title, category, source,
+          received_at, started_at, manual_progress, published
+        ) VALUES (
+          ${orderId}, ${publicCode}, ${publicTitle},
+          ${projectType || "Other"}, 'inquiry', now(), now(), 0, true
+        )
+        RETURNING id
+      )
+      INSERT INTO citrus_order_inquiries (
+        order_id, name, email, company, project_type, budget, description
+      )
+      SELECT id, ${name}, ${email}, ${company},
+             ${projectType}, ${budget}, ${description}
+      FROM new_order
+    `;
+  } catch (error) {
+    console.error("Inquiry could not be recorded", error);
+    return NextResponse.json({ code: "storage_unavailable" }, { status: 503 });
   }
+
+  let notificationSent = false;
+  const endpoint = process.env.CONTACT_WEBHOOK_URL;
+  if (endpoint) {
+    try {
+      const url = new URL(endpoint);
+      if (url.protocol !== "https:") throw new Error("HTTPS required");
+      const response = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          publicCode,
+          name,
+          email,
+          company,
+          projectType,
+          budget,
+          description,
+          source: "citrus-portfolio",
+        }),
+        cache: "no-store",
+        signal: AbortSignal.timeout(10000),
+      });
+      notificationSent = response.ok;
+    } catch (error) {
+      console.error("Inquiry saved, notification could not be sent", error);
+    }
+  }
+
+  return NextResponse.json(
+    { accepted: true, publicCode, notificationSent },
+    { status: 201 },
+  );
 }

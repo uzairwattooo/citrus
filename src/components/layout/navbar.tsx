@@ -7,6 +7,7 @@ import { ArrowUpRight, Menu, X } from "lucide-react";
 import { navigation } from "@/lib/data/content";
 import { Logo } from "./logo";
 import { MobileNavigation } from "./mobile-navigation";
+import { ThemeToggle } from "./theme-toggle";
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -67,6 +68,7 @@ export function Navbar() {
             ))}
           </nav>
           <div className="nav-actions">
+            <ThemeToggle />
             <Link className="nav-contact" href="/contact">
               Contact Us <ArrowUpRight size={16} aria-hidden="true" />
             </Link>

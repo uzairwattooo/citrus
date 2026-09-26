@@ -29,11 +29,11 @@ export function MobileNavigation({
           </Link>
         ))}
         <Link href="/services/ui-ux" onClick={onNavigate}>
-          <span className="mono mobile-nav-index">07</span>UI/UX Design
+          <span className="mono mobile-nav-index">08</span>UI/UX Design
           <ArrowUpRight size={18} aria-hidden="true" />
         </Link>
         <Link href="/contact" onClick={onNavigate} className="mobile-contact">
-          <span className="mono mobile-nav-index">08</span>Start a Project
+          <span className="mono mobile-nav-index">09</span>Start a Project
           <ArrowUpRight size={18} aria-hidden="true" />
         </Link>
       </nav>

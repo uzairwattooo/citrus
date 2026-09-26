@@ -13,6 +13,7 @@ export const navigation = [
   { label: "Web Development", href: "/services/web-development" },
   { label: "AI & Automation", href: "/services/ai-automation" },
   { label: "Work", href: "/work" },
+  { label: "Orders", href: "/orders" },
   { label: "About", href: "/about" },
 ] as const;
 

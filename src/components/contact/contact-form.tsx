@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import Link from "next/link";
 import { ArrowUpRight, Check, Copy } from "lucide-react";
 
 type FormValues = {
@@ -47,6 +48,8 @@ export function ContactForm() {
     "idle" | "sending" | "sent" | "not-configured" | "error"
   >("idle");
   const [copied, setCopied] = useState(false);
+  const [publicCode, setPublicCode] = useState<string | null>(null);
+  const [notificationSent, setNotificationSent] = useState(false);
 
   function update(field: keyof FormValues, value: string) {
     setValues((current) => ({ ...current, [field]: value }));
@@ -79,6 +82,10 @@ export function ContactForm() {
         body: JSON.stringify(values),
       });
       if (response.ok) {
+        const data: { publicCode?: string; notificationSent?: boolean } =
+          await response.json();
+        setPublicCode(data.publicCode ?? null);
+        setNotificationSent(Boolean(data.notificationSent));
         setStatus("sent");
         setValues(initial);
         return;
@@ -235,22 +242,35 @@ export function ContactForm() {
         <ArrowUpRight size={18} aria-hidden="true" />
       </button>
       <p className="form-disclosure">
-        Your brief is used only to prepare this inquiry. Delivery requires a
-        configured webhook.
+        With a connected database, an anonymous order entry appears on the
+        Orders page. Your name, email, budget, and description stay private.
       </p>
       <div className="form-status" role="status" aria-live="polite">
         {status === "sent" && (
-          <p className="status-success">
-            <Check size={17} /> Your inquiry was delivered. Thank you for
-            sharing the details.
-          </p>
+          <div className="status-success-block">
+            <p className="status-success">
+              <Check size={17} /> Your inquiry was recorded. Its public status
+              starts as pending.
+            </p>
+            {publicCode && (
+              <Link href={`/orders#order-${publicCode}`}>
+                Follow anonymous order {publicCode} →
+              </Link>
+            )}
+            {!notificationSent && (
+              <p className="status-notice">
+                The notification channel has not confirmed delivery. The order
+                record is saved.
+              </p>
+            )}
+          </div>
         )}
         {status === "not-configured" && (
           <div className="status-not-configured">
             <p>
-              Delivery has not been connected yet. Your inquiry was not sent.
-              Copy your brief below to keep it or share it through another
-              channel.
+              The order database has not been connected yet. Your inquiry was
+              not saved or sent. Copy your brief below to keep it or share it
+              through another channel.
             </p>
             <button type="button" onClick={copyBrief}>
               <Copy size={16} />
@@ -260,7 +280,7 @@ export function ContactForm() {
         )}
         {status === "error" && (
           <p className="status-error">
-            We could not deliver or copy the inquiry. Please try again, or copy
+            We could not record or copy the inquiry. Please try again, or copy
             the details directly from the form.
           </p>
         )}

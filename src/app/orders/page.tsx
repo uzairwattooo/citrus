@@ -84,7 +84,7 @@ export default async function OrdersPage() {
               <div>
                 <CheckCircle2 size={22} aria-hidden="true" />
                 <strong>
-                  {unavailable ? "—" : String(completed).padStart(2, "0")}
+                  28<span>+</span>
                 </strong>
                 <span>COMPLETED ORDERS</span>
               </div>

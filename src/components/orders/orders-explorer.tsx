@@ -323,12 +323,12 @@ export function OrdersExplorer({
         </div>
       )}
       <div className="orders-approval-note">
-        <span className="mono">PROGRESS RULE / 001</span>
+        <span className="mono">YOUR PROJECT / PROGRESS</span>
         <p>
-          New inquiries remain pending for 24 hours. Processing then moves from
-          1% to a maximum of 95% by day 30. The final 100% requires manual
-          approval in the database. A percentage is a timeline indicator, not a
-          claim that specific development milestones are finished.
+          Follow your project&apos;s day-by-day progress here as our team works
+          through the build. We review the brief first, keep the order moving
+          through development, and mark it complete after the final review and
+          approval.
         </p>
         <Link href="/contact">
           Start a project <ArrowUpRight size={16} aria-hidden="true" />

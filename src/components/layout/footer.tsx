@@ -15,6 +15,17 @@ export function Footer() {
               <br />
               Automation that makes sense.
             </p>
+            <p style={{ overflowWrap: "anywhere", color: "#d3ddd0" }}>
+              <strong>Business Contact</strong>
+              <br />
+              Muhammad Uzair
+              <br />
+              <a href="mailto:codenixdevelopment@gmail.com">
+                codenixdevelopment@gmail.com
+              </a>
+              <br />
+              <a href="tel:+923448593798">+92 344 8593798</a>
+            </p>
           </div>
           <div className="footer-links">
             <div>

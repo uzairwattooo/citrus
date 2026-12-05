@@ -36,6 +36,14 @@ export default function ContactPage() {
                 rethinking. We&apos;ll have the context to start a useful
                 conversation.
               </p>
+              <div style={{ marginTop: "24px", marginBottom: "24px" }}>
+                <h3>Business Contact Information</h3>
+                <div style={{ display: "grid", gap: "10px", overflowWrap: "anywhere" }}>
+                <strong>Muhammad Uzair — Founder of CITRUS</strong>
+                <a href="mailto:codenixdevelopment@gmail.com">codenixdevelopment@gmail.com</a>
+                <a href="tel:+923448593798">+92 344 8593798</a>
+              </div>
+              </div>
               <div className="contact-process">
                 <div>
                   <span>01</span> Tell us what is happening{" "}

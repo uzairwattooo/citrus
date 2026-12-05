@@ -64,6 +64,31 @@ export default function AboutPage() {
         description="CITRUS brings product thinking, frontend craft, backend engineering, and practical automation into the same conversation."
         aside="BUILD / AUTOMATE / SCALE"
       />
+      <section className="section">
+        <Container className="about-two-column">
+          <div>
+            <span className="eyebrow">
+              <span className="eyebrow-dash" />
+              MEET THE FOUNDER
+            </span>
+            <h2 className="section-title">Muhammad Uzair</h2>
+            <p>Founder of CITRUS</p>
+          </div>
+          <div>
+            <p>
+              CITRUS was founded by Muhammad Uzair. We provide web
+              development, custom software, UI/UX design, AI agents and
+              workflow automation services.
+            </p>
+            <p>For business inquiries, contact our founder directly.</p>
+            <div style={{ display: "grid", gap: "10px", overflowWrap: "anywhere" }}>
+                <strong>Muhammad Uzair — Founder of CITRUS</strong>
+                <a href="mailto:codenixdevelopment@gmail.com">codenixdevelopment@gmail.com</a>
+                <a href="tel:+923448593798">+92 344 8593798</a>
+              </div>
+          </div>
+        </Container>
+      </section>
       <section className="section about-manifesto">
         <Container>
           <Reveal>

@@ -18,7 +18,7 @@ export function Footer() {
             <p style={{ overflowWrap: "anywhere", color: "#d3ddd0" }}>
               <strong>Business Contact</strong>
               <br />
-              Muhammad Uzair
+              Muhammad Uzair — Founder of CITRUS
               <br />
               <a href="mailto:codenixdevelopment@gmail.com">
                 codenixdevelopment@gmail.com
